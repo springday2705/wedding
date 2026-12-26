@@ -1,49 +1,40 @@
-/* 화면을 채운 사진 위에 펜글씨가 써진다. 같은 펜이 칸마다 짧은 인사를 남긴다 */
-:root { --paper: #fdfaf5; --tint: #f3eadd; --ink: #43362b; --soft: #75665a; --line: #e2d5c4; --on: #ffffff; --pen: var(--accent, #8c623f); --focus: var(--pen); --script: 'Mrs Saint Delafield', cursive; }
-:root[data-theme='b'] { --paper: #fbfcf8; --tint: #e6ebe1; --ink: #2f3a2e; --soft: #5f6b5c; --line: #cfd8c9; --pen: var(--accent, #55704f); }
-body { font: 17px/2 'Gowun Batang', 'AppleMyungjo', serif; color: var(--ink); background: var(--tint); }
-main { max-width: 480px; margin: auto; background: var(--paper); overflow: clip; text-align: center; }
-h1, h2 { font-weight: 700; line-height: 1.45; } h2 { font-size: 21px; margin-bottom: 24px; }
-.open { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; }
-.open > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: near 3s cubic-bezier(.2, .7, .2, 1) both; } @keyframes near { from { transform: scale(1.14); } }
-.open::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(24 18 12 / .5), rgb(24 18 12 / .12) 42%, rgb(24 18 12 / .1) 55%, rgb(24 18 12 / .72)); }
-.write { position: absolute; z-index: 1; left: 0; right: 0; top: 7%; font: 400 min(23vw, 110px)/.78 var(--script); text-shadow: 0 1px 14px rgb(24 18 12 / .35); }
-.write span { display: block; padding: .16em .3em .12em; } .write span + span { margin-top: -.24em; padding-right: .5em; } .write span:nth-child(3) { padding: .16em .3em .12em 1.1em; }
-.write svg { display: block; width: 64%; margin: -.1em auto 0 20%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-/* 처음에는 빈 종이에 글씨만 크게 쓴다. 다 쓰면(.go) 글씨는 제자리로 가고 종이가 글씨에서부터 걷힌다 */
-@property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-.blank { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: calc(100vh + 140px); background: var(--paper); -webkit-mask: radial-gradient(circle at 50% 42vh, #0000 var(--hole), #000 calc(var(--hole) + 14%)); mask: radial-gradient(circle at 50% 42vh, #0000 var(--hole), #000 calc(var(--hole) + 14%)); }
-.still .blank { display: none; } html:not(.still, .go) .blank { -webkit-mask: none; mask: none; }
-html:not(.still, .go) body { background: var(--paper); }
-.write { z-index: 3; pointer-events: none; }
-html:not(.still, .go) .write { color: var(--pen); text-shadow: none; transform: translate(-3%, 21svh) scale(1.27); }
-html:not(.still, .ink) .write { visibility: hidden; }
-.ink .write span { animation: write .5s cubic-bezier(.4, .1, .6, 1) both; } .ink .write span:nth-child(2) { animation-duration: .55s; animation-delay: .38s; } .ink .write span:nth-child(3) { animation-duration: .6s; animation-delay: .8s; }
-.ink .write path { stroke-dasharray: 1 1.1; animation: line .38s 1.34s cubic-bezier(.5, 0, .3, 1) both; } @keyframes line { from { stroke-dashoffset: 1.05; } }
-.go .write { transition: transform 1s cubic-bezier(.6, 0, .15, 1), color .3s .42s, text-shadow .4s .7s; }
-.go .blank { --hole: 100%; pointer-events: none; visibility: hidden; transition: --hole 1.1s cubic-bezier(.5, 0, .5, 1) .05s, visibility 0s 1.15s; }
-html:not(.still, .go) .open > img { animation-play-state: paused; } html:not(.still, .go) .names { opacity: 0; transform: translateY(18px); } .go .names { transition: opacity .7s .55s, transform .8s .55s cubic-bezier(.2, .8, .3, 1); }
-/* 왼쪽부터 드러나게 해서 쓰는 것처럼 보인다 */
-@keyframes write { from { -webkit-mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 100% 0 / 300% 100% no-repeat; } to { -webkit-mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 0 0 / 300% 100% no-repeat; } }
-.names { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: max(7%, 40px); }
-.names h1 { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 10px; font-size: calc(clamp(27px, 7.8vw, 34px) * var(--fit)); white-space: nowrap; } .names h1 i { font: 15px 'Gowun Batang', serif; }
-.info { line-height: 1.75; }
-section:not(.open) { padding: 70px 28px; } .story, .where { background: var(--tint); }
-section:not(.open)::before, .thanks { display: block; margin-bottom: 4px; font: 400 64px/1.15 var(--script); color: var(--pen); }
-.greet::before { content: 'Dear you'; content: 'Dear you' / ''; } .photos::before { content: 'Our days'; content: 'Our days' / ''; } .story::before { content: 'Our story'; content: 'Our story' / ''; } .when::before { content: 'Save the date'; content: 'Save the date' / ''; } .where::before { content: 'See you there'; content: 'See you there' / ''; } .gift::before { content: 'With love'; content: 'With love' / ''; }
-.parents { margin-top: 38px; } .parents b { font-size: 19px; }
-.photos { padding-inline: 0 !important; background: var(--paper); } .album { display: flex; gap: 12px; overflow-x: auto; padding: 0 12%; scroll-snap-type: x mandatory; scrollbar-width: none; } .album::-webkit-scrollbar { display: none; }
-.album button { flex: 0 0 100%; scroll-snap-align: center; } .album img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; } .tip { margin-top: 14px; font-size: 15px; color: var(--soft); }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; } .duo button:nth-child(odd):last-child { grid-column: 1 / -1; } .duo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; } .duo button:nth-child(odd):last-child img { aspect-ratio: 4 / 3; } .duo button:nth-child(even) { margin-top: 28px; }
-.day strong { display: block; font-size: 19px; }
-.cal { margin: 22px 0 18px; font-size: 17px; line-height: 1; } .cal span { padding: 13px 0; } .cal-w { font-size: 15px; color: var(--soft); }
-/* 펜으로 동그라미 친 날짜 */
-.is-day { position: relative; font-weight: 700; color: var(--pen); } .is-day::before { content: ''; position: absolute; left: 50%; top: 50%; width: 42px; height: 37px; translate: -50% -50%; rotate: -12deg; border: 2px solid var(--pen); border-radius: 48% 52% 55% 45% / 55% 46% 54% 45%; }
-.left { color: var(--pen); }
-.venue strong { display: block; font-size: 20px; } .venue span { color: var(--soft); } .map { margin-top: 22px; } .map img { border-radius: 4px; }
-.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
-.btn { display: inline-grid; place-items: center; min-height: 48px; margin-top: 16px; padding: 0 17px; border: 1px solid var(--pen); border-radius: 4px; color: var(--pen); background: var(--paper); text-decoration: none; } .btn:active { color: var(--on); background: var(--pen); }
-details { border-bottom: 1px solid var(--line); text-align: left; } summary { display: flex; justify-content: space-between; padding: 14px 4px; font-weight: 700; } summary::after { content: '+'; font-size: 22px; line-height: 1.5; color: var(--pen); } details[open] summary::after { content: '−'; }
-.acc { padding: 0 4px 10px; line-height: 1.75; } .acc-copy { border-radius: 4px; background: var(--tint); }
-footer { padding: 48px 20px 68px; background: var(--tint); } .en { color: var(--soft); }
-.wait > * { opacity: .2; transform: translateY(14px); transition: opacity 1s, transform 1s cubic-bezier(.2, .8, .3, 1); } .wait.in > * { opacity: 1; transform: none; }
+/* 어두운 바탕 하나, 화면 끝까지 닿는 사진, 금은 글자에만. 테두리나 무늬를 더하지 않는다. --lite, --deep(금의 밝은 면과 그늘)은 app.js가 강조색에서 만든다 */
+:root { --bg: #0c0b0a; --ink: #f2ede3; --soft: #aca495; --on: #0c0b0a; --key: var(--accent, #cfa75a); --lite: #f3dfae; --deep: #8c6a2f; --hair: rgb(255 255 255 / .13); --focus: var(--key); --num: 'Cinzel', 'Noto Serif KR', serif;
+  --metal: linear-gradient(104deg, var(--deep), var(--key) 12%, var(--lite) 24%, var(--key) 36%, var(--deep) 50%, var(--key) 62%, var(--lite) 74%, var(--key) 86%, var(--deep)); }
+:root[data-theme='b'] { --bg: #0b1426; --ink: #f3f0e8; --soft: #a9b2c3; --on: #0b1426; --key: var(--accent, #d6ae62); }
+body { font: 300 17px/2.1 'Noto Serif KR', 'AppleMyungjo', serif; color: var(--ink); background: var(--bg); }
+main { position: relative; max-width: 480px; margin: auto; overflow: clip; text-align: center; }
+h1, h2 { font-weight: 300; line-height: 1.4; } h2 { margin-bottom: 34px; font-size: 24px; letter-spacing: .06em; color: var(--key); }
+/* 금박 글씨: 비스듬히 빛을 받은 결. 스크롤하면 app.js가 빛의 자리를 옮긴다 */
+.foil { color: var(--key); } @supports (background-clip: text) or (-webkit-background-clip: text) { .foil { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: var(--metal); background-size: 200% 100%; background-position: 18% 0; } }
+.open .foil { animation: glint 1.5s cubic-bezier(.4, .1, .2, 1) backwards; } .still .open .foil { animation: none; } @keyframes glint { from { background-position: 100% 0; } }
+.open { position: relative; }
+.hero { position: relative; height: 86vh; height: 86svh; } .hero img { width: 100%; height: 100%; object-fit: cover; transition: opacity 1s ease, scale 2.4s cubic-bezier(.2, .7, .2, 1); } .hero { overflow: hidden; } .hero::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bg), transparent 45%) 45%, var(--bg) 82%); }
+.open h1 { position: relative; display: flex; justify-content: center; align-items: center; gap: 16px; margin: -96px 0 14px; font-size: calc(clamp(38px, 11.6vw, 54px) * var(--fit)); white-space: nowrap; transition: transform 1s cubic-bezier(.6, 0, .15, 1); } .open h1 i { font: 400 .56em var(--num); }
+.info { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; line-height: 1.9; transition: opacity .5s .6s; } .info span:last-child { flex-basis: 100%; color: var(--soft); }
+/* 이름의 빛이 움직일 때 뒤의 큰 사진까지 다시 그리지 않게 층을 나눈다 */
+.open h1 { will-change: transform; }
+/* 처음에는 이름만 한가운데에 있다가 사진이 떠오르면 제자리로 내려온다 */
+html:not(.still, .go) .hero img { scale: 1.1; } html:not(.still, .go) .hero img, html:not(.still, .go) .info { opacity: 0; } html:not(.still, .go) .open h1 { transform: translateY(calc(-40vh + 60px)); transform: translateY(calc(-40svh + 60px)); }
+section:not(.open) { padding: 96px 30px 0; } .greet { padding-top: 130px !important; }
+.parents { margin-top: 48px; color: var(--soft); } .parents b { margin-left: 4px; font-size: 21px; font-weight: 300; color: var(--ink); }
+/* 사진은 테두리 없이 화면 끝까지. 위아래 가장자리는 바탕으로 스며든다 */
+.duo { display: grid; margin: 0 -30px 46px; } .duo button, .album button { position: relative; display: block; overflow: hidden; } .duo button::after, .album button::after { content: ''; position: absolute; inset: -1px; background: var(--side, linear-gradient(transparent, transparent)), linear-gradient(var(--bg), transparent 16%, transparent 84%, var(--bg)); } .duo img, .album img { width: 100%; height: 100%; object-fit: cover; } .duo button { aspect-ratio: 1; }
+.photos { padding-inline: 0 !important; } .album { display: grid; grid-template-columns: 1fr 1fr; } .album button { aspect-ratio: 3 / 4; } .album button:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: 4 / 5; } .album button:nth-child(3n + 2):last-child { grid-column: 1 / -1; aspect-ratio: 5 / 4; } .album button:nth-child(3n + 2):not(:last-child) { --side: linear-gradient(270deg, var(--bg), transparent 14%); } .album button:nth-child(3n) { --side: linear-gradient(90deg, var(--bg), transparent 14%); }
+.when { padding-top: 130px !important; } .when h2 { margin-bottom: 4px; } .big { margin: 0 0 18px; font: 400 min(29vw, 138px)/1.2 var(--num); white-space: nowrap; font-variant-numeric: lining-nums; }
+.day strong { display: block; font-weight: 400; font-size: 20px; } .day span { color: var(--soft); }
+.cal { margin: 40px -6px 30px; font: 400 17px/1.4 var(--num); } .cal span { padding: 11px 0; } .cal-w { font: 300 14px/1.7 'Noto Serif KR', serif; color: var(--soft); }
+.cal .is-day { position: relative; z-index: 0; color: var(--on); font-weight: 500; } .is-day::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 42px; height: 42px; translate: -50% -50%; background: linear-gradient(135deg, var(--lite), var(--key) 60%); }
+.left { font-size: 19px; }
+.btn { display: inline-grid; place-items: center; min-height: 54px; text-decoration: none; font-weight: 400; } .btn:active { opacity: .7; } .btn.full { width: 100%; margin-top: 20px; font-weight: 500; color: var(--on); background: linear-gradient(104deg, var(--key), color-mix(in srgb, var(--key), var(--lite) 45%) 50%, var(--key)); }
+.venue strong { display: block; font-weight: 300; font-size: 25px; } .venue span { color: var(--soft); }
+.map { margin: 36px -30px 0; } .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 14px; } .row .btn { padding: 0; font-size: 17px; color: var(--key); }
+details { border-bottom: 1px solid var(--hair); text-align: left; } summary { display: flex; justify-content: space-between; align-items: center; min-height: 70px; font-size: 18px; } summary::after { content: ''; width: 9px; height: 9px; margin-right: 4px; border: solid var(--key); border-width: 0 1px 1px 0; rotate: 45deg; translate: 0 -2px; } details[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.acc { padding-bottom: 14px; line-height: 1.8; } .acc-no { color: var(--soft); } .acc-copy { padding-right: 4px; color: var(--key); }
+footer { padding: 130px 24px 120px; } .names { font-size: calc(30px * var(--fit)); line-height: 1.6; } .names span + span { margin-left: .5em; } .en { font: 400 15px/2 var(--num); color: var(--soft); }
+/* 화면에 들어오면 떠오른다. 글은 한 줄씩, 사진은 다가왔다가 제자리로 */
+.lines span { display: block; }
+.wait { opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 110ms); } .wait.in { opacity: 1; transform: none; }
+.big.wait { transition-duration: 1.4s, 1.8s; } .big.wait:not(.in) { transform: translateY(56px); }
+button.wait:has(> img) { transform: none; } .wait > img { transform: scale(1.14); transition: transform 2.4s cubic-bezier(.2, .7, .2, 1); } .wait.in > img { transform: none; }
+.wait .is-day::before { transform: scale(0); transition: transform .8s .7s cubic-bezier(.2, .8, .2, 1); } .wait.in .is-day::before { transform: none; }

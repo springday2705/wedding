@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "revision": "my4m2r5s",
+  "revision": "my4oamkb",
   "form": {
-    "design": "hand",
-    "theme": "b",
+    "design": "gold",
+    "theme": "a",
     "accent": "",
     "useCurtain": true,
     "groom": {
@@ -33,7 +33,7 @@
     "time": "14:00",
     "venue": "THE VERDE G(더 베르G)",
     "hall": "2층 (단독홀)",
-    "address": "서울 영등포구 국회대로 612 ",
+    "address": "서울 영등포구 국회대로 612, ",
     "tel": "코레일유통사옥 2층 더 베르G",
     "mapKakao": "https://map.kakao.com/place/344245328",
     "mapNaver": "https://naver.me/5u9Am5jA",

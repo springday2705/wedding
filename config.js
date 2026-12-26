@@ -1,5 +1,5 @@
 const CONFIG = {
-  "theme": "b",
+  "theme": "a",
   "accent": "",
   "useCurtain": true,
   "groom": {
@@ -30,7 +30,7 @@ const CONFIG = {
     "time": "14:00",
     "venue": "THE VERDE G(더 베르G)",
     "hall": "2층 (단독홀)",
-    "address": "서울 영등포구 국회대로 612 ",
+    "address": "서울 영등포구 국회대로 612, ",
     "tel": "코레일유통사옥 2층 더 베르G",
     "mapLinks": {
       "kakao": "https://map.kakao.com/place/344245328",
@@ -68,32 +68,23 @@ const CONFIG = {
     "description": "2027.05.16 PM 2:00, 영등포 THE VERDE G"
   },
   "images": {
-    "hero": "images/hero/1.jpg?v=my4m2r5s",
-    "groom": "images/hero/1.jpg?v=my4m2r5s",
-    "bride": "images/hero/1.jpg?v=my4m2r5s",
-    "location": "images/location/1.jpg?v=my4m2r5s",
+    "hero": "images/hero/1.jpg?v=my4oamkb",
+    "groom": "images/hero/1.jpg?v=my4oamkb",
+    "bride": "images/hero/1.jpg?v=my4oamkb",
+    "location": "images/location/1.jpg?v=my4oamkb",
     "story": [],
     "gallery": [
-      "images/gallery/1.jpg?v=my4m2r5s",
-      "images/gallery/2.jpg?v=my4m2r5s",
-      "images/gallery/3.jpg?v=my4m2r5s",
-      "images/gallery/4.jpg?v=my4m2r5s",
-      "images/gallery/5.jpg?v=my4m2r5s",
-      "images/gallery/6.jpg?v=my4m2r5s",
-      "images/gallery/7.jpg?v=my4m2r5s",
-      "images/gallery/8.jpg?v=my4m2r5s",
-      "images/gallery/9.jpg?v=my4m2r5s",
-      "images/gallery/10.jpg?v=my4m2r5s",
-      "images/gallery/11.jpg?v=my4m2r5s",
-      "images/gallery/12.jpg?v=my4m2r5s",
-      "images/gallery/13.jpg?v=my4m2r5s",
-      "images/gallery/14.jpg?v=my4m2r5s",
-      "images/gallery/15.jpg?v=my4m2r5s",
-      "images/gallery/16.jpg?v=my4m2r5s",
-      "images/gallery/17.jpg?v=my4m2r5s",
-      "images/gallery/18.jpg?v=my4m2r5s",
-      "images/gallery/19.jpg?v=my4m2r5s",
-      "images/gallery/20.jpg?v=my4m2r5s"
+      "images/gallery/1.jpg?v=my4oamkb",
+      "images/gallery/2.jpg?v=my4oamkb",
+      "images/gallery/3.jpg?v=my4oamkb",
+      "images/gallery/4.jpg?v=my4oamkb",
+      "images/gallery/5.jpg?v=my4oamkb",
+      "images/gallery/6.jpg?v=my4oamkb",
+      "images/gallery/7.jpg?v=my4oamkb",
+      "images/gallery/8.jpg?v=my4oamkb",
+      "images/gallery/9.jpg?v=my4oamkb",
+      "images/gallery/10.jpg?v=my4oamkb",
+      "images/gallery/11.jpg?v=my4oamkb"
     ]
   }
 };
